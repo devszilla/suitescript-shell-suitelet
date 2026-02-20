@@ -84,12 +84,13 @@ define(["N/runtime", "N/log"], function (runtime, log) {
 
 The shell runs in the Record Catalog Browser context, so standard SuiteScript 2.x modules are available: `N/runtime`, `N/log`, `N/search`, `N/record`, `N/format`, `N/url`, and more.
 
-## Governance
+## Governance & Performance
 
-- Each worker has a governance limit (typically 10,000 units per script execution)
-- The dashboard shows per-worker governance usage
-- Workers can be reset to regain full governance
-- Auto-add workers creates new workers when existing ones are low on governance (if enabled)
+- **Session-Based Execution:** Unlike standard Suitelets, this shell executes code within the session context (via the Records Catalog bridge), meaning it is not subject to the standard 1,000-unit Suitelet governance cap.
+
+- **Parallel Power:** By using the Worker Pool, you can trigger multiple long-running processes simultaneously without blocking the UI.
+
+- **Real-time Monitoring:** Even though limits are lifted, the dashboard still tracks estimated costs so you can monitor the efficiency of your logic.
 
 ## License
 
